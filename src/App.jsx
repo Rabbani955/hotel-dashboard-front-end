@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import logo from "./assets/logo.png";
 import {
   Hotel,
   LogIn,
@@ -53,9 +54,7 @@ const App = () => {
   const fetchRooms = async () => {
     try {
       setLoading(true);
-      const response = await fetch(
-        `${import.meta.env.VITE_API_URL}/guests`,
-      );
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/guests`);
       const data = await response.json();
       setRoomData(data);
     } catch (error) {
@@ -76,7 +75,6 @@ const App = () => {
       return addNotification("All fields required", "error");
     }
 
-
     if (!/^\d{10}$/.test(cinData.phone)) {
       return addNotification("Enter valid 10-digit phone", "error");
     }
@@ -93,7 +91,7 @@ const App = () => {
           roomNumber: cinData.room,
           guests: cinData.guests,
           bookingType: cinData.type,
-          amount: Number (cinData.amount),
+          amount: Number(cinData.amount),
         }),
       });
 
@@ -244,14 +242,17 @@ const App = () => {
       <header className="sticky top-0 z-40 backdrop-blur-xl bg-white/70 border-b border-slate-200 shadow-sm">
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="bg-emerald-600 p-2.5 rounded-xl text-white shadow-lg shadow-emerald-200">
-              <Hotel size={24} />
-            </div>
+            <img
+              src={logo}
+              alt="Marella Royal Inn"
+              className="h-16 w-16 object-contain rounded-xl bg-white p-1 shadow"
+            />
+
             <div>
-              <h1 className="text-xl font-bold tracking-tight text-slate-900">
+              <h1 className="text-xl font-bold tracking-tight text-mango ">
                 Marella Royal Inn
               </h1>
-              <p className="text-xs text-slate-500 font-medium uppercase tracking-widest">
+              <p className="text-xs text-grey font-medium uppercase tracking-widest">
                 Premium Hospitality
               </p>
             </div>
@@ -295,7 +296,7 @@ const App = () => {
           {activeTab === "checkin" && (
             <div className="bg-white rounded-3xl p-8 shadow-xl shadow-slate-200/50 border border-slate-100 animate-in fade-in slide-in-from-bottom-4">
               <div className="flex items-center gap-3 mb-6">
-                <div className="w-10 h-10 rounded-full bg-emerald-50 flex items-center justify-center text-emerald-600">
+                <div className="w-10 h-10 rounded-full bg-emerald-50 flex items-center justify-center text-mango">
                   <LogIn size={20} />
                 </div>
                 <h3 className="text-xl font-bold">Check-In Guest</h3>
@@ -415,7 +416,7 @@ const App = () => {
                 <button
                   onClick={handleCheckIn}
                   disabled={loadingBtn} // ✅ ADD THIS
-                  className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 rounded-xl mt-4 shadow-lg shadow-emerald-200 transition-all active:scale-95"
+                  className="w-full bg-mango hover:bg-emerald-700 text-white font-bold py-4 rounded-xl mt-4 shadow-lg shadow-emerald-200 transition-all active:scale-95"
                 >
                   {loadingBtn ? "Processing..." : "Confirm Check-In"}{" "}
                   {/* ✅ CHANGE TEXT */}
@@ -576,7 +577,7 @@ const App = () => {
 
             <div className="flex justify-between text-sm mt-2">
               <span>Estimated Revenue</span>
-              <span className="font-bold text-emerald-600">
+              <span className="font-bold text-mango">
                 ₹
                 {roomData
                   .filter((r) => r[7]?.trim().toLowerCase() === "checked-in")
@@ -740,6 +741,18 @@ const App = () => {
           <Search size={24} />
         </button>
       </div>
+      <footer className="mt-10 py-4 text-center text-xs text-white border-t bg-mango">
+        <p>
+          © 2026 All Rights Reserved —{" "}
+          <span className="font-semibold text-gray-800">
+            RabbaniTech Solution Pvt. Ltd.
+          </span>
+        </p>
+        <p className="mt-1">
+          Designed & Developed with ❤️ by{" "}
+          <span className="font-semibold text-white">RabbaniTech</span>
+        </p>
+      </footer>
     </div>
   );
 };
